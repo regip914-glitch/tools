@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang - Login & Dashboard</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Memuat Font Awesome untuk ikon-ikon UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animasi transisi halus untuk pergantian tampilan */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Kustomisasi scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- ==================== NOTIFIKASI / TOAST MESSAGE BOX ==================== -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== TAMPILAN 1: HALAMAN LOGIN ==================== -->
+    <div id="login-view" class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 bg-gradient-to-br from-indigo-900 via-blue-900 to-indigo-800 relative overflow-hidden fade-in">
+        <!-- Elemen dekoratif latar belakang -->
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+
+        <div class="w-full max-w-md z-10">
+            <!-- Header Sapaan di Atas Kartu Login -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-xl mb-4">
+                    <i class="fa-solid fa-layer-group text-3xl"></i>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">Selamat Datang</h1>
+                <p class="text-blue-100 text-sm sm:text-base">Silakan masuk ke akun Anda untuk mengakses dashboard</p>
+            </div>
+
+            <!-- Kartu Form Login -->
+            <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+                <form id="login-form" class="space-y-5">
+                    <!-- Input Email / Username -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-slate-700 mb-1.5">Email atau Username</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <input type="text" id="username" name="username" required placeholder="Contoh: admin@perusahaan.com" 
+                                class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                                value="Budi Santoso">
+                        </div>
+                    </div>
+
+                    <!-- Input Password -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">Kata Sandi</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <input type="password" id="password" name="password" required placeholder="Masukkan kata sandi" 
+                                class="block w-full pl-10 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                                value="demo1234">
+                            <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-indigo-600 transition-colors focus:outline-none">
+                                <i class="fa-regular fa-eye" id="eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Opsi Ingat Saya & Lupa Sandi -->
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" id="remember-me" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" checked>
+                            <span class="text-slate-600 group-hover:text-slate-800 transition-colors">Ingat saya</span>
+                        </label>
+                        <button type="button" onclick="showToast('Silakan hubungi administrator untuk mereset kata sandi.', 'info')" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+                            Lupa sandi?
+                        </button>
+                    </div>
+
+                    <!-- Tombol Masuk -->
+                    <button type="submit" class="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/40 transform active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <!-- Informasi Demo Login -->
+                <div class="mt-6 p-3.5 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                    <div class="text-xs text-blue-800 leading-relaxed">
+                        <span class="font-semibold block mb-0.5">Mode Demo Aktif:</span>
+                        Anda dapat langsung menekan tombol <strong>Masuk Sekarang</strong> menggunakan nama/email dan kata sandi bebas apa saja.
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-blue-200/70 text-xs mt-6">
+                &copy; 2026 Portal Aplikasi. Seluruh hak cipta dilindungi.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== TAMPILAN 2: HALAMAN DASHBOARD ==================== -->
+    <div id="dashboard-view" class="hidden min-h-screen flex bg-slate-50">
+        
+        <!-- Overlay Sidebar untuk Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity"></div>
+
+        <!-- SIDEBAR NAVIGASI -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-indigo-950 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-300 ease-in-out flex flex-col shadow-xl">
+            <!-- Logo Brand -->
+            <div class="h-16 flex items-center justify-between px-6 border-b border-indigo-900/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-indigo-400 flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-layer-group text-sm text-white"></i>
+                    </div>
+                    <span class="font-bold text-lg tracking-wide">PortalKu</span>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-indigo-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+                <p class="px-3 text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-3">Menu Utama</p>
+                
+                <button onclick="switchMenu('Beranda', this)" class="nav-btn active-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-900/50 transition-all">
+                    <i class="fa-solid fa-house w-5 text-center"></i>
+                    <span>Beranda</span>
+                </button>
+
+                <button onclick="switchMenu('Statistik', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-indigo-900/60 hover:text-white transition-all">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                    <span>Statistik</span>
+                </button>
+
+                <button onclick="switchMenu('Data Pengguna', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-indigo-900/60 hover:text-white transition-all">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span>Data Pengguna</span>
+                </button>
+
+                <button onclick="switchMenu('Pesan', this)" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-indigo-900/60 hover:text-white transition-all">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope w-5 text-center"></i>
+                        <span>Pesan</span>
+                    </div>
+                    <span class="bg-blue-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-indigo-900/80">
+                    <p class="px-3 text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-3">Sistem</p>
+                    <button onclick="switchMenu('Pengaturan', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-indigo-900/60 hover:text-white transition-all">
+                        <i class="fa-solid fa-gear w-5 text-center"></i>
+                        <span>Pengaturan</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Tombol Keluar / Logout di bagian bawah Sidebar -->
+            <div class="p-4 border-t border-indigo-900/80">
+                <button id="logout-btn" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-red-200 bg-red-500/10 hover:bg-red-500 hover:text-white border border-red-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA DASHBOARD -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- HEADER / TOPBAR -->
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 lg:px-8 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <!-- Tombol Hamburger untuk Mobile -->
+                    <button id="open-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <div>
+                        <h2 id="header-greeting" class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+                            Selamat Datang, <span id="user-display-name" class="text-indigo-600">Budi Santoso</span>!
+                        </h2>
+                        <p class="text-xs text-slate-500 hidden sm:block" id="current-date-display">Memuat tanggal...</p>
+                    </div>
+                </div>
+
+                <!-- Profil & Notifikasi di Kanan Header -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button onclick="showToast('Tidak ada notifikasi baru saat ini.', 'info')" class="relative p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-colors">
+                        <i class="fa-regular fa-bell text-lg"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+                    </button>
+                    
+                    <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                    
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMenu('Pengaturan')">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white font-semibold flex items-center justify-center text-sm shadow-sm" id="user-avatar">
+                            BS
+                        </div>
+                        <div class="hidden md:block text-left">
+                            <p class="text-sm font-semibold text-slate-700 leading-none" id="header-profile-name">Budi Santoso</p>
+                            <p class="text-xs text-slate-500 mt-1">Administrator</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- AREA KONTEN (SCROLLABLE) -->
+            <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 fade-in">
+                
+                <!-- Judul Bagian Aktif -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 id="page-title" class="text-xl font-bold text-slate-800">Ringkasan Beranda</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Pantau performa dan aktivitas terbaru sistem Anda hari ini.</p>
+                    </div>
+                    <button onclick="showToast('Laporan berhasil diunduh dalam format PDF.', 'success')" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 shadow-sm transition-all">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Unduh Laporan</span>
+                    </button>
+                </div>
+
+                <!-- KARTU RINGKASAN STATISTIK -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
+                    <!-- Kartu 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-arrow-trend-up"></i> +12%
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500">Total Pengguna</p>
+                        <h4 class="text-2xl font-bold text-slate-800 mt-1">1.248</h4>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-arrow-trend-up"></i> +8.4%
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500">Total Pendapatan</p>
+                        <h4 class="text-2xl font-bold text-slate-800 mt-1">Rp 45,2 Jt</h4>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-arrow-trend-up"></i> +24%
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500">Pesanan Baru</p>
+                        <h4 class="text-2xl font-bold text-slate-800 mt-1">86</h4>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-circle-exclamation"></i> 3 Baru
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500">Pesan Masuk</p>
+                        <h4 class="text-2xl font-bold text-slate-800 mt-1">19</h4>
+                    </div>
+                </div>
+
+                <!-- TABEL AKTIVITAS TERBARU -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-base font-bold text-slate-800">Aktivitas Terbaru</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Daftar transaksi dan log pengguna terakhir</p>
+                        </div>
+                        <button onclick="showToast('Menampilkan seluruh riwayat aktivitas.', 'info')" class="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                            Lihat Semua &rarr;
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-100">
+                                    <th class="px-6 py-3.5">Pengguna</th>
+                                    <th class="px-6 py-3.5">Aktivitas</th>
+                                    <th class="px-6 py-3.5">Waktu</th>
+                                    <th class="px-6 py-3.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-semibold flex items-center justify-center text-xs">AN</div>
+                                            <div>
+                                                <p class="font-medium text-slate-800">Andi Nugroho</p>
+                                                <p class="text-xs text-slate-400">andi.n@email.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Melakukan pembaruan data profil</td>
+                                    <td class="px-6 py-4 text-slate-500 whitespace-nowrap">5 menit yang lalu</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700">Selesai</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center text-xs">SR</div>
+                                            <div>
+                                                <p class="font-medium text-slate-800">Siti Rahma</p>
+                                                <p class="text-xs text-slate-400">siti.rahma@email.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Pembayaran tagihan #INV-2026-089</td>
+                                    <td class="px-6 py-4 text-slate-500 whitespace-nowrap">42 menit yang lalu</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700">Berhasil</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 font-semibold flex items-center justify-center text-xs">DP</div>
+                                            <div>
+                                                <p class="font-medium text-slate-800">Dedi Pratama</p>
+                                                <p class="text-xs text-slate-400">dedi.p@email.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Mengajukan permintaan reset akses</td>
+                                    <td class="px-6 py-4 text-slate-500 whitespace-nowrap">2 jam yang lalu</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-50 text-amber-700">Menunggu</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-semibold flex items-center justify-center text-xs">RW</div>
+                                            <div>
+                                                <p class="font-medium text-slate-800">Rina Wijaya</p>
+                                                <p class="text-xs text-slate-400">rina.w@email.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Mengunduh laporan bulanan Q4</td>
+                                    <td class="px-6 py-4 text-slate-500 whitespace-nowrap">Kemarin, 16:30</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">Tercatat</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIKA APLIKASI ==================== -->
+    <script>
+        // Mengambil elemen-elemen DOM
+        const loginView = document.getElementById('login-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        // Elemen Sidebar Mobile
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const openSidebarBtn = document.getElementById('open-sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+
+        // 1. Fungsi Menampilkan Tanggal Bahasa Indonesia
+        function setFormattedDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            document.getElementById('current-date-display').textContent = today.toLocaleDateString('id-ID', options);
+        }
+
+        // 2. Fungsi Membuat Notifikasi Toast (pengganti alert)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgColor = 'bg-slate-800 text-white';
+            let icon = 'fa-circle-info';
+            
+            if (type === 'success') {
+                bgColor = 'bg-emerald-600 text-white';
+                icon = 'fa-circle-check';
+            } else if (type === 'error') {
+                bgColor = 'bg-red-600 text-white';
+                icon = 'fa-circle-exclamation';
+            } else if (type === 'info') {
+                bgColor = 'bg-indigo-600 text-white';
+                icon = 'fa-circle-info';
+            }
+
+            toast.className = `${bgColor} px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium pointer-events-auto transform transition-all duration-300 translate-y-[-20px] opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            // Animasi masuk
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-[-20px]', 'opacity-0');
+            });
+
+            // Hapus otomatis setelah 3 detik
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 3. Fungsi Toggle Lihat / Sembunyikan Password
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.classList.toggle('fa-eye');
+            eyeIcon.classList.toggle('fa-eye-slash');
+        });
+
+        // 4. Fungsi Mendapatkan Inisial Nama untuk Avatar
+        function getInitials(name) {
+            const parts = name.trim().split(' ');
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        }
+
+        // 5. Logika Submit Form Login
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const rawInput = document.getElementById('username').value.trim();
+            // Ambil nama depan/bersih jika input berupa email
+            const displayName = rawInput.includes('@') 
+                ? rawInput.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+                : rawInput;
+
+            // Update teks sapaan dan profil di Dashboard
+            document.getElementById('user-display-name').textContent = displayName;
+            document.getElementById('header-profile-name').textContent = displayName;
+            document.getElementById('user-avatar').textContent = getInitials(displayName);
+
+            // Pindah tampilan dari Login ke Dashboard
+            loginView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            setFormattedDate();
+
+            showToast(`Berhasil masuk! Selamat datang, ${displayName}.`, 'success');
+        });
+
+        // 6. Logika Keluar / Logout
+        logoutBtn.addEventListener('click', () => {
+            closeMobileSidebar();
+            dashboardView.classList.add('hidden');
+            loginView.classList.remove('hidden');
+            showToast('Anda telah keluar dari sistem.', 'info');
+        });
+
+        // 7. Logika Pergantian Menu Sidebar
+        function switchMenu(menuName, clickedBtn) {
+            // Update judul halaman
+            document.getElementById('page-title').textContent = menuName === 'Beranda' ? 'Ringkasan Beranda' : `Halaman ${menuName}`;
+            
+            // Update styling tombol aktif
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-900/50');
+                btn.classList.add('text-indigo-200', 'hover:bg-indigo-900/60', 'hover:text-white');
+            });
+
+            if (clickedBtn) {
+                clickedBtn.classList.remove('text-indigo-200', 'hover:bg-indigo-900/60', 'hover:text-white');
+                clickedBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-900/50');
+            }
+
+            closeMobileSidebar();
+            showToast(`Membuka menu ${menuName}`, 'info');
+        }
+
+        // 8. Kontrol Buka/Tutup Sidebar di Layar Mobile
+        function openMobileSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebarOverlay.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        }
+
+        openSidebarBtn.addEventListener('click', openMobileSidebar);
+        closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+        sidebarOverlay.addEventListener('click', closeMobileSidebar);
+    </script>
+</body>
+</html>
